@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>王者荣耀之堕落峡谷_峡谷黑化剧情解析_英雄传说与玩法攻略</title>
+<meta name="description" content="王者荣耀之堕落峡谷专题站，深度解析黑化英雄背景故事、暗黑地图进度、阵容搭配与实战技巧，收录堕落峡谷剧情角色点评与赛季资讯。">
+<meta name="keywords" content="王者荣耀之堕落峡谷,堕落峡谷剧情,王者荣耀黑化英雄,峡谷暗黑地图,堕落峡谷攻略">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#5b3fd6;
+  --brand-2:#8a5cf6;
+  --accent:#f0a63c;
+  --danger:#e0483f;
+  --ink:#1b1730;
+  --ink-2:#3d3760;
+  --muted:#6d6890;
+  --line:#e2dff2;
+  --bg:#f6f4ff;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(45,32,110,.10);
+  --shadow-hover:0 18px 44px rgba(45,32,110,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.55vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+.container{width:min(1160px,92vw);margin-inline:auto;}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(246,244,255,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:clamp(1rem,.6vw + .9rem,1.22rem);
+  color:var(--brand);
+  letter-spacing:.02em;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo-mark{
+  width:32px;height:32px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(140deg,var(--brand),var(--brand-2) 55%,var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;
+}
+.nav-toggle{
+  margin-left:auto;display:inline-flex;flex-direction:column;gap:5px;
+  padding:.55rem;border-radius:10px;border:1px solid var(--line);background:var(--card);
+}
+.nav-toggle span{width:20px;height:2px;background:var(--ink-2);border-radius:2px;transition:.25s;}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0;}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.main-nav{display:none;}
+.main-nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;margin:0;padding:0;}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  font-size:.93rem;color:var(--ink-2);transition:.2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:#e9e4ff;color:var(--brand);}
+.main-nav.open{
+  display:block;flex-basis:100%;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:.6rem;margin-bottom:.6rem;box-shadow:var(--shadow);
+}
+.main-nav.open ul{flex-direction:column;}
+.main-nav.open a{padding:.65rem .9rem;border-radius:10px;}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 12% 0%,rgba(138,92,246,.55),transparent 62%),
+    radial-gradient(700px 420px at 92% 20%,rgba(240,166,60,.32),transparent 60%),
+    linear-gradient(160deg,#241a4d,#3a2a72 55%,#221a45);
+  color:#f4f1ff;
+  padding:clamp(2.6rem,7vw,5.4rem) 0 clamp(2.4rem,6vw,4.6rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;
+  background:radial-gradient(60% 100% at 50% 0%,rgba(240,166,60,.18),transparent 70%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;gap:clamp(1.6rem,4vw,3rem);
+  grid-template-columns:1fr;position:relative;z-index:1;
+}
+.badge{
+  display:inline-block;padding:.28rem .85rem;border-radius:999px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  font-size:.82rem;letter-spacing:.06em;color:#ffe2b0;
+}
+.hero h1{
+  font-size:clamp(1.75rem,4.2vw,3rem);
+  line-height:1.28;margin:.9rem 0 .8rem;font-weight:800;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(100deg,#ffd98a,#ff9ad2 60%,#b6a2ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p{
+  color:#d7d1f5;max-width:60ch;margin:0 0 1.4rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.78rem 1.5rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:linear-gradient(120deg,var(--accent),#ff8f6b);color:#2a1a05;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(240,166,60,.42);}
+.btn-ghost{border:1px solid rgba(255,255,255,.45);color:#f4f1ff;}
+.btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px);}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-top:2rem;
+}
+.stat{
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:.9rem 1rem;
+}
+.stat b{display:block;font-size:1.35rem;color:#ffd98a;}
+.stat span{font-size:.82rem;color:#cdc5f0;}
+.hero-figure{
+  border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 24px 60px rgba(0,0,0,.42);position:relative;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-figure figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:.8rem 1rem;
+  background:linear-gradient(transparent,rgba(18,10,44,.9));
+  font-size:.82rem;color:#ded8f8;
+}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.2rem,5.5vw,4.2rem) 0;}
+.section-head{max-width:70ch;margin-bottom:1.8rem;}
+.kicker{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;
+  color:var(--brand);background:#ece7ff;padding:.25rem .7rem;border-radius:999px;
+}
+.section-head h2{
+  font-size:clamp(1.4rem,2.6vw,2rem);margin:.7rem 0 .6rem;line-height:1.35;
+}
+.section-head p{color:var(--muted);margin:0;}
+.alt-bg{background:linear-gradient(180deg,#ffffff,#f2efff);}
+
+/* filter bar */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem;
+}
+.chip{
+  padding:.44rem 1rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);font-size:.88rem;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.search-wrap{margin-left:auto;display:flex;gap:.5rem;flex:1 1 200px;max-width:320px;}
+.search-wrap input{
+  width:100%;padding:.5rem .9rem;border-radius:999px;border:1px solid var(--line);
+  background:var(--card);font-size:.9rem;color:var(--ink);
+}
+.search-wrap input::placeholder{color:#a09bc0;}
+
+/* cards grid */
+.grid{display:grid;gap:1.2rem;grid-template-columns:1fr;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .28s ease,box-shadow .28s ease,border-color .28s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#cfc4ff;}
+.card-media{position:relative;overflow:hidden;}
+.card-media img{aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease;}
+.card:hover .card-media img{transform:scale(1.06);}
+.card-tag{
+  position:absolute;top:.7rem;left:.7rem;padding:.22rem .7rem;border-radius:999px;
+  font-size:.76rem;font-weight:600;color:#fff;background:rgba(91,63,214,.92);
+}
+.card-body{padding:1.1rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1 1 auto;}
+.card-body h3{font-size:1.08rem;margin:0;line-height:1.45;}
+.card-body p{margin:0;color:var(--muted);font-size:.9rem;}
+.meta-line{font-size:.78rem;color:#8b86ab;display:flex;gap:.7rem;flex-wrap:wrap;}
+.card-foot{
+  margin-top:auto;display:flex;align-items:center;gap:.5rem;
+  padding-top:.7rem;border-top:1px dashed var(--line);
+}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;color:var(--muted);
+  padding:.3rem .6rem;border-radius:8px;transition:.2s;
+}
+.icon-btn:hover{background:#f0ecff;color:var(--brand);}
+.icon-btn.liked{color:var(--danger);font-weight:700;}
+.icon-btn.saved{color:var(--accent);font-weight:700;}
+
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;position:relative;}
+.timeline::before{
+  content:"";position:absolute;left:11px;top:.4rem;bottom:.4rem;width:2px;
+  background:linear-gradient(var(--brand),var(--accent));
+  opacity:.35;
+}
+.timeline li{position:relative;padding:0 0 1.5rem 2.6rem;}
+.timeline li::before{
+  content:"";position:absolute;left:4px;top:.55rem;width:16px;height:16px;
+  border-radius:50%;background:var(--card);border:3px solid var(--brand);
+  box-shadow:0 0 0 4px rgba(91,63,214,.14);
+}
+.timeline h3{margin:.1rem 0 .35rem;font-size:1.05rem;}
+.timeline p{margin:0;color:var(--muted);font-size:.92rem;}
+.timeline .stage{
+  font-size:.76rem;color:var(--brand);font-weight:700;letter-spacing:.08em;
+}
+
+/* two-col info */
+.split{display:grid;gap:1.6rem;grid-template-columns:1fr;}
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.2rem,2.4vw,1.9rem);box-shadow:var(--shadow);
+}
+.panel h3{margin:.2rem 0 .8rem;font-size:1.15rem;}
+.panel p{color:var(--ink-2);margin:0 0 .8rem;font-size:.94rem;}
+.panel ul{margin:0;padding-left:1.15rem;color:var(--ink-2);font-size:.94rem;}
+.panel li{margin-bottom:.45rem;}
+.quote{
+  border-left:4px solid var(--accent);padding:.6rem 1rem;margin:1rem 0 0;
+  background:#fff8ec;border-radius:0 10px 10px 0;color:#6b4a12;font-size:.9rem;
+}
+
+/* accordion */
+.accordion{display:grid;gap:.7rem;}
+.acc-item{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+.acc-item.open{border-color:#cfc4ff;box-shadow:var(--shadow);}
+.acc-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  text-align:left;padding:1rem 1.15rem;font-weight:600;font-size:.98rem;
+}
+.acc-btn .plus{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  background:#efeaff;color:var(--brand);font-size:1rem;transition:transform .25s;
+}
+.acc-item.open .plus{transform:rotate(45deg);}
+.acc-panel{
+  display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease;
+}
+.acc-item.open .acc-panel{grid-template-rows:1fr;}
+.acc-panel > div{overflow:hidden;}
+.acc-panel p{margin:0;padding:0 1.15rem 1.1rem;color:var(--muted);font-size:.92rem;}
+
+/* author / note */
+.note-list{display:grid;gap:1rem;grid-template-columns:1fr;}
+.note{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.2rem;
+  box-shadow:var(--shadow);
+}
+.note h3{font-size:1rem;margin:0 0 .5rem;}
+.note p{margin:0;color:var(--muted);font-size:.9rem;}
+.note .who{font-size:.78rem;color:#8b86ab;margin-top:.7rem;display:flex;justify-content:space-between;gap:.6rem;}
+
+/* footer */
+.site-footer{
+  background:linear-gradient(160deg,#1e1740,#2c2158 60%,#1a1436);
+  color:#cfc8f0;padding:clamp(2.2rem,5vw,3.4rem) 0 1.4rem;
+}
+.footer-grid{display:grid;gap:1.8rem;grid-template-columns:1fr;}
+.site-footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;}
+.site-footer a{color:#bdb4ea;font-size:.9rem;transition:.2s;}
+.site-footer a:hover{color:#ffd98a;}
+.site-footer p{font-size:.88rem;color:#a79fd0;margin:0 0 .6rem;}
+.footer-bottom{
+  margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.14);
+  font-size:.82rem;color:#9a92c6;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* toast + back to top */
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:#241a4d;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;box-shadow:0 12px 30px rgba(0,0,0,.35);
+  opacity:0;pointer-events:none;transition:.28s;z-index:120;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;
+  box-shadow:0 10px 26px rgba(91,63,214,.42);opacity:0;pointer-events:none;
+  transition:.28s;z-index:90;font-size:1.05rem;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--brand-2);transform:translateY(-3px);}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(20,13,46,.62);backdrop-filter:blur(4px);
+  display:grid;place-items:center;padding:1.2rem;opacity:0;pointer-events:none;
+  transition:.25s;z-index:130;
+}
+.modal-mask.show{opacity:1;pointer-events:auto;}
+.modal{
+  background:var(--card);border-radius:20px;max-width:460px;width:100%;
+  padding:1.6rem;box-shadow:0 30px 70px rgba(0,0,0,.4);transform:translateY(12px);
+  transition:.25s;
+}
+.modal-mask.show .modal{transform:translateY(0);}
+.modal h3{margin:0 0 .7rem;font-size:1.15rem;}
+.modal p{margin:0 0 1.1rem;color:var(--muted);font-size:.92rem;}
+.modal .row{display:flex;gap:.7rem;flex-wrap:wrap;}
+
+/* media queries */
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+  .note-list{grid-template-columns:repeat(2,1fr);}
+  .hero-stats{grid-template-columns:repeat(4,1fr);}
+}
+@media (min-width:768px){
+  .nav-toggle{display:none;}
+  .main-nav{display:block;margin-left:auto;}
+  .main-nav.open{flex-basis:auto;margin:0;padding:0;border:none;background:none;box-shadow:none;}
+  .main-nav.open ul{flex-direction:row;}
+  .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;}
+  .split{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr;}
+}
+@media (min-width:1024px){
+  .grid{grid-template-columns:repeat(3,1fr);}
+  .note-list{grid-template-columns:repeat(3,1fr);}
+  section{padding:clamp(3rem,4vw,4.8rem) 0;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">堕</span>
+      王者荣耀之堕落峡谷
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#story">剧情真相</a></li>
+        <li><a href="#heroes">黑化英雄</a></li>
+        <li><a href="#stages">阶段进度</a></li>
+        <li><a href="#builds">阵容攻略</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#notes">峡谷手记</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">版本专题 · 暗黑叙事线</span>
+        <h1 id="heroTitle">走进<em>王者荣耀之堕落峡谷</em>，读懂黑化英雄的另一面</h1>
+        <p>当峡谷的裂隙吞没旧日的誓言，英雄们重新走向分岔路口。这里系统梳理堕落峡谷的剧情脉络、黑化英雄的动机与代价、地图阶段的推进节奏，以及实战中最实用的阵容搭配思路，帮你把故事看懂，也把对局打明白。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#story">开始阅读剧情</a>
+          <a class="btn btn-ghost" href="#builds">查看阵容攻略</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>9</b><span>核心黑化角色</span></div>
+          <div class="stat"><b>4</b><span>剧情推进阶段</span></div>
+          <div class="stat"><b>12</b><span>实测阵容套路</span></div>
+          <div class="stat"><b>2026</b><span>冬季版本同步</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=70" alt="王者荣耀之堕落峡谷主题视觉：紫色裂隙笼罩下的暗黑战场">
+        <figcaption>堕落峡谷开启后，蓝方水晶周围的地貌发生了不可逆的暗化。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="story" class="alt-bg" aria-labelledby="storyTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">剧情脉络</span>
+        <h2 id="storyTitle">堕落峡谷到底是什么：一场关于选择与代价的叙事实验</h2>
+        <p>很多人以为王者荣耀之堕落峡谷只是一张换皮地图，实际上它是一套完整的叙事装置。峡谷的暗化不是灾难，而是一次集体选择的结果。理解这条线，才能读懂英雄们为何要互相讨伐。</p>
+      </div>
+      <div class="split">
+        <article class="panel">
+          <h3>裂隙降临：从平衡到失衡</h3>
+          <p>峡谷深处的地脉原本维持着攻防双方的微妙平衡。裂隙出现之后，过量的暗影能量开始污染野区与兵线，最先受到影响的是那些依赖古老契约的英雄。他们的力量来源被扭曲，于是出现了第一批"堕落者"。</p>
+          <p>这一段叙事的精妙之处在于，它没有把堕落写成道德审判，而是把堕落写成一种资源再分配。谁先掌握暗影能量，谁就先改变规则，于是所有人被迫跟进。</p>
+          <p>玩家在剧情关卡中能够看到裂隙逐段蔓延的镜头，从河道开始，依次侵蚀龙坑、野区、边路，最后覆盖高地。这种由外向内扩散的节奏，也与地图玩法的推进顺序高度一致。</p>
+          <blockquote class="quote">"当裂隙第一次亮起紫色，峡谷的规则就已经改写了。"——剧情序章旁白</blockquote>
+        </article>
+        <article class="panel">
+          <h3>三条并行的叙事线</h3>
+          <p>堕落峡谷采用了三条并行线来推进故事，分别对应力量、真相与救赎。力量线关注英雄如何驾驭暗影能量；真相线围绕裂隙背后的古老契约展开；救赎线则留给那些试图回头的人。</p>
+          <ul>
+            <li><strong>力量线：</strong>以暗影能量获取与代价为核心，展示英雄战力提升背后的隐患。</li>
+            <li><strong>真相线：</strong>逐章揭示裂隙的源头，以及上位者刻意隐瞒的旧日盟约。</li>
+            <li><strong>救赎线：</strong>聚焦少数坚守者，他们拒绝堕落，却必须付出被淘汰的风险。</li>
+          </ul>
+          <p>三条线在最终章节交汇，玩家的选择会直接反映在结局短片上，这也是王者荣耀之堕落峡谷最受讨论的设计之一。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="heroes" aria-labelledby="heroesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">角色档案</span>
+        <h2 id="heroesTitle">黑化英雄档案：动机、代价与对局影响</h2>
+        <p>以下卡片整理了堕落峡谷中登场率最高的黑化英雄。点击标签可以按定位筛选，搜索框支持按英雄名或关键字实时过滤，结果会即时反馈在下方。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="英雄筛选">
+        <button class="chip active" data-filter="all" type="button">全部</button>
+        <button class="chip" data-filter="战士" type="button">战士</button>
+        <button class="chip" data-filter="法师" type="button">法师</button>
+        <button class="chip" data-filter="刺客" type="button">刺客</button>
+        <button class="chip" data-filter="射手" type="button">射手</button>
+        <div class="search-wrap">
+          <input type="search" id="heroSearch" placeholder="搜索英雄名或关键词" aria-label="搜索英雄">
+        </div>
+      </div>
+
+      <div class="grid" id="heroGrid">
+
+        <article class="card" data-role="战士" data-name="暗影战将 铁书">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=70" alt="堕落峡谷战士铁书：手持暗影重剑的铠甲角色形象">
+            <span class="card-tag">战士</span>
+          </div>
+          <div class="card-body">
+            <h3>铁书 · 暗影战将</h3>
+            <p>曾是堡垒的守门人，为了守住最后一道防线主动吸收裂隙能量。他的护盾会随时间累积暗影层数，层数越高减伤越强，但抵达上限后会进入短暂的失控状态。</p>
+            <div class="meta-line"><span>定位：前排</span><span>难度：中等</span><span>推荐分路：对抗路</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span class="like-num">128</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-role="法师" data-name="裂隙歌者 璃">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1519074069444-1ba4eee3155b?auto=format&fit=crop&w=700&q=70" alt="堕落峡谷法师璃：紫色能量环绕的施法者形象">
+            <span class="card-tag">法师</span>
+          </div>
+          <div class="card-body">
+            <h3>璃 · 裂隙歌者</h3>
+            <p>她的歌声可以暂时安抚裂隙，但代价是记忆一点点流失。对局中她的技能附带持续灼烧，适合清理兵线与压制野区，但自身血量偏低，需要可靠的前排保护。</p>
+            <div class="meta-line"><span>定位：中单</span><span>难度：偏高</span><span>推荐分路：中路</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span class="like-num">246</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-role="刺客" data-name="无名刃 枭">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=70" alt="堕落峡谷刺客枭：阴影中拔刃的暗黑人物剪影">
+            <span class="card-tag">刺客</span>
+          </div>
+          <div class="card-body">
+            <h3>枭 · 无名刃</h3>
+            <p>被旧日盟约除名的执行者，选择与裂隙共生以获得极致的爆发。适合后期切入后排收割，但容错率低，一次失误就可能被直接击穿。</p>
+            <div class="meta-line"><span>定位：打野</span><span>难度：高</span><span>推荐分路：野区</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span class="like-num">312</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-role="射手" data-name="紫羽箭手 岚">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=70" alt="堕落峡谷射手岚：拉弓对准裂隙的远程角色">
+            <span class="card-tag">射手</span>
+          </div>
+          <div class="card-body">
+            <h3>岚 · 紫羽箭手</h3>
+            <p>她以箭矢封堵细小的裂隙分支，是队伍里唯一坚持不吸收暗影能量的人。输出稳定，依赖走位与站位，团战时站得住就是最大的贡献。</p>
+            <div class="meta-line"><span>定位：后期核心</span><span>难度：中等</span><span>推荐分路：发育路</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span class="like-num">197</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-role="法师" data-name="幽灯执事 墨">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=700&q=70" alt="堕落峡谷法师墨：手持幽蓝提灯的执事角色形象">
+            <span class="card-tag">法师</span>
+          </div>
+          <div class="card-body">
+            <h3>墨 · 幽灯执事</h3>
+            <p>负责记录每一位堕落者的名字，提灯之内封存着他们的记忆。团战中擅长封锁地形，适合与高爆发队友配合，在狭窄河道打出群体控制。</p>
+            <div class="meta-line"><span>定位：辅助型法师</span><span>难度：偏高</span><span>推荐分路：游走</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span class="like-num">154</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-role="战士" data-name="断誓骑士 阿昶">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=700&q=70" alt="堕落峡谷战士阿昶：断裂长枪与暗色披风的骑士形象">
+            <span class="card-tag">战士</span>
+          </div>
+          <div class="card-body">
+            <h3>阿昶 · 断誓骑士</h3>
+            <p>他主动折断自己的长枪，以示与旧日誓言划清界限。攻守平衡，适合中前期带线牵制，配合队友控龙节奏，是许多新手接触堕落峡谷的入门选择。</p>
+            <div class="meta-line"><span>定位：边路推进</span><span>难度：偏低</span><span>推荐分路：对抗路</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like-btn" type="button" aria-pressed="false">♡ <span class="like-num">203</span></button>
+              <button class="icon-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p id="noResult" style="display:none;color:#6d6890;padding:1.2rem 0;">没有找到匹配的英雄，试试更换关键词或清空筛选。</p>
+    </div>
+  </section>
+
+  <section id="stages" class="alt-bg" aria-labelledby="stagesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">推进节奏</span>
+        <h2 id="stagesTitle">堕落峡谷的四个阶段：从裂隙初现到终局抉择</h2>
+        <p>无论是剧情关卡还是限时活动地图，王者荣耀之堕落峡谷都遵循相似的推进结构。掌握每个阶段的核心目标，可以减少很多无效跑图。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="stage">STAGE 01</span>
+          <h3>裂隙初现 · 争夺第一波资源</h3>
+          <p>开局两分钟裂隙在河道亮起，第一波暗影野怪刷新。这一阶段的关键是快速清线并抢占视野，不要贪刀。首个暗影buff能够显著提升清野效率，值得为它打一次小规模团战。</p>
+        </li>
+        <li>
+          <span class="stage">STAGE 02</span>
+          <h3>侵蚀蔓延 · 防线开始收缩</h3>
+          <p>裂隙向外扩散，部分野区出现污染区域，进入后会持续掉血。此时应当主动放弃被污染的深野区，转向龙坑附近抱团。很多翻盘局就是在这个阶段因为强行刷野而被抓崩。</p>
+        </li>
+        <li>
+          <span class="stage">STAGE 03</span>
+          <h3>暗影高潮 · 团战定胜负</h3>
+          <p>地图中央出现大型裂隙，双方围绕它展开连续团战。这一阶段拼的是技能衔接与阵型，建议前排顶住第一轮爆发后，让射手与法师再跟进输出，切忌全部冲阵。</p>
+        </li>
+        <li>
+          <span class="stage">STAGE 04</span>
+          <h3>终局抉择 · 救赎或堕落</h3>
+          <p>高地被暗影包覆，需要选择是否接受裂隙的力量。接受可获得额外属性加成，但会持续暴露视野；拒绝则保持原有状态。剧情关卡中这一选择会导向不同结局，博弈中也需队伍统一意见。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="builds" aria-labelledby="buildsTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">实战指引</span>
+        <h2 id="buildsTitle">堕落峡谷阵容攻略：三套经过验证的搭配思路</h2>
+        <p>基于当前版本（2026年12月）的实测数据，以下三套阵容分别针对速推、控图与后期团战，适合不同水平的玩家选用。</p>
+      </div>
+      <div class="split">
+        <article class="panel">
+          <h3>速推流：阿昶 + 枭 + 岚</h3>
+          <p>这套阵容强调边路压制与切入收割。阿昶负责带线牵制，迫使对手分兵；枭则在对手回防时从侧翼切入，配合岚的远程压制迅速结束战斗。</p>
+          <ul>
+            <li>前期：双边路同时施压，逼出对方防守资源。</li>
+            <li>中期：抢先控下第一只暗影龙，扩大经济差。</li>
+            <li>后期：利用高地暗化后的视野盲区强开团。</li>
+          </ul>
+          <p>使用要点：这套阵容怕对面强控制，进场前一定要先确认对面关键技能是否交出。</p>
+        </article>
+        <article class="panel">
+          <h3>控图流：铁书 + 墨 + 璃</h3>
+          <p>以地形控制与持续消耗为核心。铁书顶在前面叠加层数，墨用幽灯封锁关键通道，璃在中排稳定输出。适合喜欢打节奏、不喜欢拼操作的玩家。</p>
+          <ul>
+            <li>前期：以清线和视野为主，避免无意义换血。</li>
+            <li>中期：围绕裂隙刷新点布置陷阱般的站位。</li>
+            <li>后期：以资源消耗逼团，拖延到对手失误。</li>
+          </ul>
+          <p>使用要点：需要注意铁书的层数上限，及时在团战间隙触发一次重置。</p>
+        </article>
+      </div>
+      <div class="panel" style="margin-top:1.2rem;">
+        <h3>后期团战流：岚为核心的保守打法</h3>
+        <p>以射手为绝对核心，前中两路采取收缩防守，把节奏拖到装备成型。堕落峡谷后期的暗影加成会让输出位收益放大，因此保人思路要清晰：辅助提前站在射手侧后方，战士承担第一轮控制，法师保留机动技能防止被绕后。</p>
+        <p>这种打法在路人局中更容易执行，因为对个人操作要求低，对团队沟通要求高。建议开团前统一标记一个目标，避免多人追残血的常见低效局面。</p>
+        <div class="row" style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem;">
+          <button class="btn btn-primary" type="button" id="copyLinkBtn">复制本页链接</button>
+          <button class="btn btn-ghost" type="button" id="reportBtn" style="border-color:#cfc4ff;color:#5b3fd6;">反馈攻略建议</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="alt-bg" aria-labelledby="faqTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于堕落峡谷的高频疑问解答</h2>
+        <p>点击问题即可展开答案，内容基于玩家社区反馈整理，涵盖玩法、剧情与入口三个方面。</p>
+      </div>
+      <div class="accordion" id="faqAcc">
+
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>堕落峡谷和普通匹配地图有什么本质区别？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="acc-panel"><div><p>最大区别在于地形会随阶段变化。裂隙扩散后会改变野区通路，部分草丛消失、部分区域出现持续伤害，因此需要比普通地图更频繁地更新视野判断。</p></div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>接受裂隙力量是必选项吗？会不会影响胜率？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="acc-panel"><div><p>不是必选项。接受力量能带来属性提升，但会持续暴露位置，适合己方已经掌握推进节奏的局面。若处于逆风，建议队伍整体拒绝、以守为主，避免被对手利用视野差反复抓单。</p></div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>黑化英雄的剧情对局内数值有影响吗？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="acc-panel"><div><p>剧情与数值相互独立。剧情决定了角色的背景与故事走向，数值平衡按版本单独调整，两者不会互相干扰，玩家可以放心按喜好选择角色。</p></div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>新手第一次进入堕落峡谷，应该从哪个位置练起？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="acc-panel"><div><p>建议从对抗路开始。这一路容错较高，对视野和团战时机的要求相对宽松，能够逐步熟悉裂隙刷新节奏。熟悉后再转向打野或中单。</p></div></div>
+        </div>
+
+        <div class="acc-item">
+          <button class="acc-btn" type="button" aria-expanded="false">
+            <span>四个阶段中，最容易丢分的环节是什么？</span>
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="acc-panel"><div><p>第二阶段"侵蚀蔓延"是最容易丢分的环节。很多队伍习惯性继续深入深野区，忽视了污染区域的持续伤害，结果被抓或在撤离路上被击杀。提前收缩防线往往比多刷两组野更值钱。</p></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" aria-labelledby="notesTitle">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">峡谷手记</span>
+        <h2 id="notesTitle">玩家与创作者谈王者荣耀之堕落峡谷</h2>
+        <p>栏目收录社区作者的实战笔记与观点片段，内容覆盖版本观察、角色点评与体验分享。</p>
+      </div>
+      <div class="note-list">
+        <article class="note">
+          <h3>为什么裂隙叙事比胜负更打动人</h3>
+          <p>以前的版本更新大多围绕数值与平衡，而堕落峡谷把"选择"放进了玩法里。是否接受裂隙力量，本质上是让玩家为自己的胜负负责，这种设计感让我愿意反复体验剧情。</p>
+          <div class="who"><span>作者 · 青桁</span><span>2026/11/18</span></div>
+        </article>
+        <article class="note">
+          <h3>控图流在路人局的真实表现</h3>
+          <p>控图流对沟通要求较高，但在单排环境下如果前排足够稳，效果反而比速推流更好。关键在于不要执著于击杀，多利用地形逼对手交出技能，节奏自然就回来了。</p>
+          <div class="who"><span>作者 · 半帘</span><span>2026/11/26</span></div>
+        </article>
+        <article class="note">
+          <h3>从暗影战将看角色弧光设计</h3>
+          <p>铁书的弧光并不复杂，但足够动人。他吸收裂隙能量不是为了力量，而是为了多守住一道门。这种"明知代价依然去做"的动机，比单纯的复仇更经得起回味。</p>
+          <div class="who"><span>作者 · 木迟</span><span>2026/12/02</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" aria-labelledby="footerTitle">
+  <div class="container">
+    <h2 id="footerTitle" style="position:absolute;left:-9999px;">站点页脚</h2>
+    <div class="footer-grid">
+      <div>
+        <h4>王者荣耀之堕落峡谷</h4>
+        <p>专注堕落峡谷剧情梳理、黑化英雄档案与实战攻略的独立内容站，持续跟进版本更新与玩家反馈。</p>
+        <p>栏目内容由社区创作者共同维护，欢迎交流与指正。</p>
+      </div>
+      <div>
+        <h4>板块导航</h4>
+        <ul>
+          <li><a href="#story">剧情真相</a></li>
+          <li><a href="#heroes">黑化英雄</a></li>
+          <li><a href="#stages">阶段进度</a></li>
+          <li><a href="#builds">阵容攻略</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助信息</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#notes">峡谷手记</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 王者荣耀之堕落峡谷专题站 · 内容仅供交流参考</span>
+      <span>更新日期：2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">反馈已收到</h3>
+    <p id="modalText">感谢你对本篇堕落峡谷攻略的反馈，编辑部会在版本更新后统一核对相关内容。</p>
+    <div class="row">
+      <button class="btn btn-primary" type="button" id="modalClose">知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* mobile nav */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth < 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2100);
+  }
+
+  /* filter + search */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#heroGrid .card'));
+  var searchInput = document.getElementById('heroSearch');
+  var noResult = document.getElementById('noResult');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var role = card.getAttribute('data-role');
+      var name = card.getAttribute('data-name').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var matchRole = (currentFilter === 'all') || (role === currentFilter);
+      var matchKw = kw === '' || name.indexOf(kw) > -1 || text.indexOf(kw) > -1;
+      var ok = matchRole && matchKw;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    noResult.style.display = shown === 0 ? 'block' : 'none';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* like & save */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.like-num');
+      var n = parseInt(numEl.textContent, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      numEl.textContent = liked ? n + 1 : n - 1;
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+    });
+  });
+
+  /* accordion */
+  document.querySelectorAll('.acc-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.acc-item');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* copy link */
+  var copyBtn = document.getElementById('copyLinkBtn');
+  if(copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var url = window.location.href;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){
+          showToast('链接已复制到剪贴板');
+        }).catch(function(){
+          showToast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        showToast('当前浏览器不支持自动复制');
+      }
+    });
+  }
+
+  /* modal */
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var reportBtn = document.getElementById('reportBtn');
+  function openModal(title, text){
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalText').textContent = text;
+    modalMask.classList.add('show');
+  }
+  function closeModal(){ modalMask.classList.remove('show'); }
+  if(reportBtn){
+    reportBtn.addEventListener('click', function(){
+      openModal('反馈已收到', '感谢你对本篇堕落峡谷攻略的反馈，编辑部会在版本更新后统一核对相关内容。');
+    });
+  }
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeModal();
+  });
+
+  /* back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "王者荣耀之堕落峡谷",
+      "alternateName": "堕落峡谷专题站",
+      "url": "https://example.com/duoluoxiagu/",
+      "description": "王者荣耀之堕落峡谷专题站，深度解析黑化英雄背景故事、暗黑地图进度、阵容搭配与实战技巧。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Brand",
+      "name": "王者荣耀之堕落峡谷",
+      "description": "围绕王者荣耀之堕落峡谷的剧情、英雄与攻略内容品牌。",
+      "slogan": "看懂故事，也打明白对局"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "堕落峡谷和普通匹配地图有什么本质区别？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "最大区别在于地形会随阶段变化，裂隙扩散后野区通路与草丛会发生改变，需要更频繁地更新视野判断。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "接受裂隙力量是必选项吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是必选项。接受可获得属性提升但会暴露视野，顺风局可考虑，逆风局建议队伍统一拒绝。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>

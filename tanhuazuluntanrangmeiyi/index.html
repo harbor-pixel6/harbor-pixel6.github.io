@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tanhuazu论坛_中文探索交流社区_兴趣话题讨论与经验分享</title>
+<meta name="description" content="tanhuazu论坛是中文探索与兴趣交流社区，提供话题讨论、经验分享、专栏推荐、同好结伴与资料检索，欢迎注册发言，参与高质量共建。">
+<meta name="keywords" content="tanhuazu论坛,探索交流社区,兴趣讨论,经验分享,话题专栏">
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-dark:#12495d;
+  --accent:#e0a63a;
+  --accent-soft:#fdf3df;
+  --ink:#18222b;
+  --muted:#5b6b78;
+  --line:#dbe4ea;
+  --bg:#f4f8fa;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 22px rgba(24,34,43,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover,a:focus-visible{color:var(--accent);text-decoration:underline}
+.wrap{width:92%;max-width:1160px;margin:0 auto}
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{
+  font-size:1.35rem;font-weight:800;letter-spacing:.5px;color:var(--brand-dark);
+  display:flex;align-items:center;gap:.5rem;text-decoration:none;
+}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:700;
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+  font-size:.95rem;padding:.55rem .85rem;cursor:pointer;
+}
+.nav-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.nav{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+.nav a{
+  padding:.45rem .75rem;border-radius:9px;font-size:.95rem;color:var(--ink);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--accent-soft);color:var(--brand-dark);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+/* hero */
+.hero{
+  background:
+    linear-gradient(120deg,rgba(18,73,93,.93),rgba(31,111,139,.86)),
+    url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+  color:#f2f8fb;
+  padding:4.2rem 0 3.6rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center}
+.hero h1{font-size:2.2rem;line-height:1.35;margin:.2rem 0 .9rem;letter-spacing:.5px}
+.hero p{color:#d8eaf1;margin:0 0 1.4rem;max-width:44rem}
+.hero-badge{
+  display:inline-block;background:rgba(224,166,58,.22);border:1px solid rgba(224,166,58,.6);
+  color:#ffe3a8;border-radius:999px;padding:.25rem .85rem;font-size:.83rem;letter-spacing:.5px;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;border-radius:11px;padding:.75rem 1.35rem;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn:focus-visible{outline:3px solid #ffe3a8;outline-offset:2px}
+.btn-primary{background:var(--accent);color:#3a2a05}
+.btn-primary:hover{background:#f0b754;color:#3a2a05}
+.btn-ghost{background:transparent;color:#eaf6fb;border-color:rgba(234,246,251,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;backdrop-filter:blur(4px);
+}
+.hero-card h2{font-size:1.02rem;margin:0 0 .7rem;color:#ffe3a8;font-weight:700}
+.hero-card ul{margin:0;padding-left:1.1rem;color:#e3f0f6;font-size:.94rem}
+.hero-card li{margin-bottom:.35rem}
+/* section base */
+section{padding:3.1rem 0}
+.section-head{margin-bottom:1.6rem}
+.section-head h2{font-size:1.6rem;margin:0 0 .45rem;color:var(--brand-dark)}
+.section-head p{margin:0;color:var(--muted);max-width:52rem}
+.eyebrow{color:var(--accent);font-size:.82rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+/* stats */
+.stats{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:1.6rem 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center}
+.stat-num{font-size:1.7rem;font-weight:800;color:var(--brand);display:block}
+.stat-label{font-size:.9rem;color:var(--muted)}
+/* topic filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.2rem}
+.tag-btn{
+  border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+  padding:.4rem 1rem;font-size:.9rem;cursor:pointer;transition:all .2s;
+}
+.tag-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.tag-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tag-btn[aria-pressed="true"],.tag-btn.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-left:auto}
+.search-box input{
+  border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;font-size:.92rem;
+  min-width:12rem;color:var(--ink);background:#fff;
+}
+.search-box input:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+.search-box button{
+  background:var(--brand);border:0;color:#fff;border-radius:10px;padding:.5rem 1rem;cursor:pointer;font-size:.92rem;
+}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(24,34,43,.13)}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.card-tag{align-self:flex-start;background:var(--accent-soft);color:#8a5f0e;border-radius:7px;padding:.15rem .55rem;font-size:.78rem;font-weight:700}
+.card h3{margin:0;font-size:1.05rem;line-height:1.5}
+.card p{margin:0;color:var(--muted);font-size:.92rem;flex:1}
+.card-meta{display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:#7d8b96;gap:.5rem;flex-wrap:wrap}
+.actions{display:flex;gap:.4rem;align-items:center}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.28rem .6rem;font-size:.82rem;
+  cursor:pointer;color:var(--muted);transition:all .18s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.like-btn:focus-visible,.fav-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.like-btn.liked{background:#fdeaea;border-color:#e9a3a3;color:#b8332b}
+.fav-btn.saved{background:var(--accent-soft);border-color:var(--accent);color:#8a5f0e}
+.no-result{color:var(--muted);font-size:.95rem;padding:.8rem 0}
+/* feature editorial */
+.editorial{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;
+}
+.editorial h3{margin-top:0;color:var(--brand-dark);font-size:1.25rem}
+.editorial p{color:#41525e;margin:0 0 .9rem}
+.editorial ul{margin:0;padding-left:1.1rem;color:#41525e;font-size:.95rem}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative}
+.step-num{
+  width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;
+  font-weight:800;margin-bottom:.7rem;
+}
+.step h3{margin:0 0 .4rem;font-size:1.02rem}
+.step p{margin:0;font-size:.92rem;color:var(--muted)}
+/* quote strip */
+.strip{
+  background:linear-gradient(120deg,#12495d,#1f6f8b);color:#e9f4f9;border-radius:var(--radius);
+  padding:1.8rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;
+}
+.strip h3{margin:0 0 .4rem;font-size:1.02rem;color:#ffe3a8}
+.strip p{margin:0;font-size:.92rem;color:#d6e8f0}
+/* faq */
+.faq-list{display:grid;gap:.7rem;max-width:56rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;font-size:1rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.faq-q span{color:var(--brand);font-weight:800;font-size:1.1rem;line-height:1}
+.faq-a{padding:0 1.1rem 1.05rem;color:var(--muted);font-size:.94rem;display:none}
+.faq-item.open .faq-a{display:block}
+/* guide band */
+.guide{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.guide-grid article h3{margin-top:0;font-size:1.08rem;color:var(--brand-dark)}
+.guide-grid article p{color:#4a5a66;font-size:.94rem;margin:.5rem 0 0}
+/* footer */
+footer{background:#0e3647;color:#c5dbe5;padding:2.6rem 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer p,footer li{font-size:.9rem;margin:0 0 .4rem;color:#a9c4d1}
+footer ul{list-style:none;padding:0;margin:0}
+footer a{color:#d8eaf1}
+footer a:hover{color:#ffe3a8}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;
+  font-size:.84rem;color:#8fb0bf;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+/* toast + back-to-top */
+.toast{
+  position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);
+  background:#18222b;color:#fff;padding:.7rem 1.15rem;border-radius:11px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;font-size:1.05rem;cursor:pointer;z-index:80;
+  box-shadow:0 8px 20px rgba(18,73,93,.32);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark)}
+.to-top:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+::selection{background:#cfe6ef;color:#0e3647}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .editorial{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .strip{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:1.9rem}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{
+    display:none;flex-direction:column;align-items:stretch;gap:.2rem;
+    position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4%;box-shadow:0 12px 22px rgba(24,34,43,.1);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.65rem .6rem}
+  .header-inner{position:relative;flex-wrap:wrap}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .cards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .guide-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{min-width:0;flex:1}
+  .hero{padding:3rem 0 2.6rem}
+  .hero h1{font-size:1.65rem}
+  section{padding:2.3rem 0}
+  .section-head h2{font-size:1.35rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="tanhuazu论坛 首页">
+      <span class="logo-mark">探</span>
+      tanhuazu论坛
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 导航</button>
+    <nav class="nav" id="mainNav" aria-label="页面导航">
+      <a href="#topics">话题广场</a>
+      <a href="#columns">精选专栏</a>
+      <a href="#method">参与方法</a>
+      <a href="#cases">同好故事</a>
+      <a href="#faq">常见问答</a>
+      <a href="#join">加入我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge">中文兴趣探索社区 · 理性讨论 · 长期共建</span>
+        <h1>tanhuazu论坛：让每一次探索，都有人同行</h1>
+        <p>tanhuazu论坛是一个以兴趣与主题探索为核心的中文交流社区。这里汇集话题讨论、经验分享、资料整理与结伴同行四类内容，围绕阅读、行走、器物、影像、数据与生活观察持续沉淀长期可查的讨论记录。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">进入话题广场</a>
+          <a class="btn btn-ghost" href="#method">了解参与方法</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="社区快览">
+        <h2>社区今天在谈什么</h2>
+        <ul>
+          <li>城市漫步路线的资料整理与地名考据</li>
+          <li>小众器物的保养经验与来源辨别</li>
+          <li>影像记录的后期流程与素材归档习惯</li>
+          <li>读书笔记的年度复盘与长评写作建议</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div><span class="stat-num">12.6万</span><span class="stat-label">累计注册成员</span></div>
+      <div><span class="stat-num">38个</span><span class="stat-label">常设讨论板块</span></div>
+      <div><span class="stat-num">86万+</span><span class="stat-label">可检索历史帖文</span></div>
+      <div><span class="stat-num">9.2小时</span><span class="stat-label">平均首次回应时长</span></div>
+    </div>
+  </div>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Topic Plaza</span>
+        <h2>话题广场：围绕真实问题展开的长讨论</h2>
+        <p>tanhuazu论坛把讨论按主题归类，每条话题都保留完整的上下文、资料来源与反驳记录。你可以按标签筛选，也可以用关键词检索历史帖文，找到真正与你问题相似的那一条。</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="tag-btn active" data-tag="all" aria-pressed="true">全部</button>
+        <button class="tag-btn" data-tag="探索" aria-pressed="false">探索</button>
+        <button class="tag-btn" data-tag="阅读" aria-pressed="false">阅读</button>
+        <button class="tag-btn" data-tag="器物" aria-pressed="false">器物</button>
+        <button class="tag-btn" data-tag="影像" aria-pressed="false">影像</button>
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="检索话题标题或描述" aria-label="检索话题">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="cards" id="cardList">
+
+        <article class="card" data-tags="探索" data-keywords="城市漫步 地名 路线 街区">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=800&q=60" alt="城市街区路口的老建筑与路牌，用于城市漫步话题封面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">探索</span>
+            <h3>老城区漫步路线：如何把一条街走成一份资料</h3>
+            <p>从路牌、门牌与旧地图入手，讨论如何用笔记与照片把路线变成可复核的记录，并附上三条已整理完成的路线。</p>
+            <div class="card-meta">
+              <span>更新于 2026/11/28</span>
+              <span class="actions">
+                <button class="like-btn" data-count="128">赞 128</button>
+                <button class="fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="阅读" data-keywords="读书笔记 长评 索引 复盘">
+          <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=60" alt="摊开的书页与书签，用于阅读笔记话题封面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">阅读</span>
+            <h3>一本书如何写出三千字长评：索引、摘录与判断</h3>
+            <p>长评不是复述。帖主分享自己的三层结构：事实索引、关键摘录与个人判断，并给出可直接复用的写作模板。</p>
+            <div class="card-meta">
+              <span>更新于 2026/11/24</span>
+              <span class="actions">
+                <button class="like-btn" data-count="206">赞 206</button>
+                <button class="fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="器物" data-keywords="老物件 保养 辨伪 来源">
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=800&q=60" alt="木质桌面上的旧器物与工具，用于器物保养话题封面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">器物</span>
+            <h3>旧器物入手前的六个问题：来源、工艺与保养</h3>
+            <p>重点回答“从哪来、用什么做、坏了怎么修”。多位成员在评论区补充了不同材质的清洁禁忌，值得收藏后慢慢看。</p>
+            <div class="card-meta">
+              <span>更新于 2026/11/19</span>
+              <span class="actions">
+                <button class="like-btn" data-count="174">赞 174</button>
+                <button class="fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="影像" data-keywords="摄影 后期 归档 素材">
+          <img src="https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=60" alt="相机与镜头摆在桌面，用于影像记录话题封面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">影像</span>
+            <h3>一万张照片之后：素材归档与后期流程复盘</h3>
+            <p>帖主用三年时间整理出一套命名规则与备份方案，评论区围绕“先筛选还是先调色”展开了上百条实操讨论。</p>
+            <div class="card-meta">
+              <span>更新于 2026/11/15</span>
+              <span class="actions">
+                <button class="like-btn" data-count="243">赞 243</button>
+                <button class="fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="探索" data-keywords="夜间 观察 记录 自然">
+          <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=800&q=60" alt="夜空下的山脊与星点，用于夜间观察话题封面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">探索</span>
+            <h3>夜间观察入门：把注意力交还给平静的细节</h3>
+            <p>从记录时间、天气与方位开始，介绍一套零成本的夜间观察方法，并整理了十条适合新手的观察清单。</p>
+            <div class="card-meta">
+              <span>更新于 2026/11/10</span>
+              <span class="actions">
+                <button class="like-btn" data-count="97">赞 97</button>
+                <button class="fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="阅读" data-keywords="期刊 检索 资料 数据库">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=60" alt="图书馆书架之间的通道，用于资料检索话题封面" loading="lazy">
+          <div class="card-body">
+            <span class="card-tag">阅读</span>
+            <h3>资料检索的笨办法：从关键词到可信来源</h3>
+            <p>当搜索结果铺天盖地时，如何判断一条信息的可信度？帖中整理了交叉验证的三步法，以及常见误判案例。</p>
+            <div class="card-meta">
+              <span>更新于 2026/11/06</span>
+              <span class="actions">
+                <button class="like-btn" data-count="152">赞 152</button>
+                <button class="fav-btn" aria-pressed="false">收藏</button>
+              </span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="no-result" id="noResult" hidden>没有找到匹配的话题，换个关键词试试，比如“归档”“路线”“保养”。</p>
+    </div>
+  </section>
+
+  <section id="columns">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Curated Columns</span>
+        <h2>精选专栏：把零散的讨论沉淀成可查的档案</h2>
+        <p>除了自由发帖，tanhuazu论坛还维护一组由成员协作完成的长期专栏。每个专栏都有固定目录、资料来源与修订记录，方便后来者直接引用与补充。</p>
+      </div>
+
+      <div class="editorial">
+        <div>
+          <h3>专栏一 · 《街区行记》</h3>
+          <p>《街区行记》以城市日常空间为观察对象，记录建筑外观、街道命名、店铺更替与公共设施的细节变化。参与者不需要专业背景，只要愿意为一条街留下可验证的观察即可。</p>
+          <p>专栏已被引用在社区的多条路线讨论中，也催生了不少线下结伴同行的小规模活动。</p>
+          <ul>
+            <li>统一的行记模板：时间、坐标、天气、观察点、备注</li>
+            <li>每季度一次集体修订，补齐缺失信息与错误描述</li>
+            <li>配套图片全部标注拍摄地点与日期</li>
+          </ul>
+        </div>
+        <div>
+          <h3>专栏二 · 《长物细说》</h3>
+          <p>《长物细说》聚焦老物件与日常器物的使用经验，强调“先使用、再评价”。帖文通常包含物件的来历、材质判断、保养方法以及失败教训，反对只看外观的结论。</p>
+          <p>专栏下已整理出二十余篇可复用的保养清单，涵盖木、金属、织物与纸本四大类材质，并持续接受成员补充。</p>
+          <ul>
+            <li>提倡写明“我实际做了什么”，避免空泛推荐</li>
+            <li>同一器物允许多方交叉验证，保留不同意见</li>
+            <li>所有图片须说明拍摄角度与光线条件</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="method">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How It Works</span>
+        <h2>参与方法：四步走进 tanhuazu论坛</h2>
+        <p>我们相信社区的质量来自参与方式本身。tanhuazu论坛把发帖、回应、归档与修订拆成清晰的步骤，新人照着做就能避免无效提问与重复讨论。</p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>先检索再发帖</h3>
+          <p>发帖前用关键词检索历史帖文。已有讨论时，把新发现补充在原帖下方，比另开新帖更有价值。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>写清背景与问题</h3>
+          <p>交代你已知什么、尝试过什么、卡在哪一步。背景越具体，收到的回应就越接近可用答案。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>给出可核验依据</h3>
+          <p>引用资料请注明来源，亲历经验请注明时间地点。观点可以有分歧，事实需要能被复核。</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h3>回帖更新结论</h3>
+          <p>问题解决后请回到原帖补充最终结论。这条更新往往是后来者最有用的部分。</p>
+        </div>
+      </div>
+
+      <div class="strip" style="margin-top:1.6rem">
+        <div>
+          <h3>讨论氛围</h3>
+          <p>允许不同判断，禁止人身攻击。反对意见请先复述对方观点，再给出理由。</p>
+        </div>
+        <div>
+          <h3>资料规范</h3>
+          <p>转载内容需注明出处，图片请说明是否本人拍摄，避免无关的商业推广链接。</p>
+        </div>
+        <div>
+          <h3>长期维护</h3>
+          <p>高价值帖文可申请进入专栏，由协作者持续补充，并保留每次修订的时间记录。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Member Stories</span>
+        <h2>同好故事：在 tanhuazu论坛 找到同行的人</h2>
+        <p>很多人最初只是为了找一个具体答案而来，后来留了下来，成为持续输出的人。下面几位成员分享了他们在社区中的真实变化。</p>
+      </div>
+
+      <div class="guide-grid">
+        <article>
+          <h3>从提问者到整理者</h3>
+          <p>“我第一次发帖只是想问一条老街怎么找，结果收到了六个方向的建议。半年后我把自己走过的十九条路线整理成一份索引，现在还在被反复引用。”——成员 阿澈，加入 14 个月</p>
+        </article>
+        <article>
+          <h3>被认真对待的小众爱好</h3>
+          <p>“以前在别处发老旧器物的记录，总被说太小众。在这里有人会追问材质和工艺，还会提醒我保养上的坑。这种被认真对待的感觉很难得。”——成员 木子，加入 2 年</p>
+        </article>
+        <article>
+          <h3>把经验写成方法</h3>
+          <p>“我把自己踩过的坑写成一篇后期流程帖，收到了一百多条补充。最后我们合出一份共识清单，比我一个人琢磨半年还有效率。”——成员 小满，加入 10 个月</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="guide">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Community Notes</span>
+        <h2>社区近期动态</h2>
+        <p>tanhuazu论坛每周整理一次值得关注的讨论与专栏更新，帮助成员快速了解社区正在发生什么。</p>
+      </div>
+      <div class="guide-grid">
+        <article>
+          <h3>《街区行记》完成秋季修订</h3>
+          <p>本轮修订补齐了三十七处门牌记录与十一条路线备注，新增两条夜间观察补充说明，并清理了已失效的店铺描述。</p>
+        </article>
+        <article>
+          <h3>影像板块发起归档习惯征集</h3>
+          <p>围绕“如何给素材命名”展开征集，目前已收集四十二套命名方案，社区正在整理一份可对照的对照表。</p>
+        </article>
+        <article>
+          <h3>新手指南更新至第五版</h3>
+          <p>新版补充了检索技巧、发帖模板与回帖礼仪三部分内容，并加入了常见误操作的示例说明，更适合刚加入的成员阅读。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>常见问答</h2>
+        <p>关于 tanhuazu论坛 的使用方式、内容规范与账号问题，这里整理了被问得最多的几个问题。</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">tanhuazu论坛适合什么样的人？<span>+</span></button>
+          <div class="faq-a">适合愿意把兴趣做深、把经验写清的人。无论你是刚开始探索某个主题，还是已经积累了多年笔记，只要愿意提供可核验的信息、尊重不同判断，都可以在这里找到合适的讨论位置。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">发帖前必须做什么准备？<span>+</span></button>
+          <div class="faq-a">建议先用关键词检索历史帖文，确认是否已有相似讨论；再整理自己的背景信息与已尝试过的方法。带上具体的时间、地点或资料来源，会显著提高回应质量。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">社区如何处理不同意见？<span>+</span></button>
+          <div class="faq-a">tanhuazu论坛鼓励有依据的分歧。反对一条观点时，请先复述对方的核心判断，再给出自己的理由与证据。涉及事实错误的讨论会保留原帖并在下方标注更正说明，不直接删除。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">帖子可以后续修改吗？<span>+</span></button>
+          <div class="faq-a">可以。我们鼓励在问题解决后回到原帖补充结论，也支持对资料性内容进行修订。进入专栏的帖文会记录修订时间与修改要点，方便读者了解内容变化。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何加入线下结伴活动？<span>+</span></button>
+          <div class="faq-a">社区内的结伴活动通常由成员在对应话题下发帖发起，说明时间、路线、人数与安全注意事项。参与前请阅读活动说明，遵循自愿、公开、费用透明的原则。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Join Us</span>
+        <h2>加入 tanhuazu论坛：从一个具体问题开始</h2>
+        <p>不必等到准备好完美内容再注册。带着一个真实的问题进来，认真读完三条旧帖，认真回复一次，你就已经在参与这个社区了。tanhuazu论坛希望每一次探索，都能留下可被后来者使用的记录。</p>
+      </div>
+      <div class="editorial">
+        <div>
+          <h3>你可以从这些事开始</h3>
+          <ul>
+            <li>挑选一个你最近反复搜索的话题，检索历史帖文</li>
+            <li>把你的失败经验写成一条具体记录，而不是泛泛感受</li>
+            <li>在别人的帖文下补充一条有据可查的细节</li>
+            <li>申请加入一个专栏，参与季度修订</li>
+          </ul>
+        </div>
+        <div>
+          <h3>社区承诺</h3>
+          <ul>
+            <li>不制造无关噪音，不做过度打扰的推送</li>
+            <li>所有公开讨论保持可检索、可引用</li>
+            <li>尊重每个成员的节奏，允许慢慢写</li>
+            <li>长期维护内容质量，而非追求短期热度</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>tanhuazu论坛</h3>
+        <p>中文兴趣与主题探索社区，围绕话题讨论、经验分享、资料整理与结伴同行，持续沉淀长期可查的内容记录。</p>
+      </div>
+      <div>
+        <h3>站内导航</h3>
+        <ul>
+          <li><a href="#topics">话题广场</a></li>
+          <li><a href="#columns">精选专栏</a></li>
+          <li><a href="#method">参与方法</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容方向</h3>
+        <ul>
+          <li><a href="#topics">城市探索与街区观察</a></li>
+          <li><a href="#topics">阅读笔记与资料检索</a></li>
+          <li><a href="#topics">器物使用与保养经验</a></li>
+          <li><a href="#topics">影像记录与素材归档</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>参与提示</h3>
+        <ul>
+          <li>发帖前先检索历史讨论</li>
+          <li>引用资料请注明来源</li>
+          <li>问题解决后回帖补充结论</li>
+          <li>尊重不同判断，反对人身攻击</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 tanhuazu论坛 · 中文探索交流社区</span>
+      <span>社区内容由成员共建，转载请注明出处</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"tanhuazu论坛",
+  "alternateName":"tanhuazu论坛 中文探索交流社区",
+  "url":"https://www.tanhuazu.example/",
+  "description":"tanhuazu论坛是中文探索与兴趣交流社区，提供话题讨论、经验分享、专栏推荐、同好结伴与资料检索。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.tanhuazu.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          navLinks.forEach(function(a){ a.classList.remove('active'); });
+          var idx = sections.indexOf(entry.target);
+          if(idx > -1) navLinks[idx].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) io.observe(s); });
+  }
+
+  /* 标签筛选 + 搜索 */
+  var cardList = document.getElementById('cardList');
+  var cards = Array.prototype.slice.call(cardList.querySelectorAll('.card'));
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var searchInput = document.getElementById('searchInput');
+  var noResult = document.getElementById('noResult');
+  var currentTag = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visibleCount = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var kw = (card.getAttribute('data-keywords') || '') + ' ' + card.textContent.toLowerCase();
+      var tagOK = (currentTag === 'all') || tags.indexOf(currentTag) > -1;
+      var qOK = !q || kw.toLowerCase().indexOf(q) > -1;
+      var show = tagOK && qOK;
+      card.style.display = show ? '' : 'none';
+      if(show) visibleCount++;
+    });
+    noResult.hidden = visibleCount !== 0;
+  }
+
+  tagBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      currentTag = btn.getAttribute('data-tag');
+      tagBtns.forEach(function(b){
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed','false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed','true');
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    showToast('已按关键词筛选话题');
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); showToast('已按关键词筛选话题'); }
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var count = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var liked = btn.classList.toggle('liked');
+      count = liked ? count + 1 : count - 1;
+      btn.setAttribute('data-count', count);
+      btn.textContent = '赞 ' + count;
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      showToast(saved ? '已加入你的收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      q.querySelector('span').textContent = open ? '−' : '+';
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+  </html>
